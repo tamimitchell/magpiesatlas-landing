@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = "Magpie's Atlas — Field Notes from Azeroth";
+const description = "A cozy field journal for WoW collectors who care about vibes over velocity. Curated collections, housing inspiration, and aesthetic guides — at whatever pace feels right.";
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- Header -->
+  <header class="site-header section">
+    <div class="section-narrow">
+      <p class="text-annotation">Field Notes from Azeroth</p>
+      <h1>Magpie's Atlas</h1>
+    </div>
+  </header>
+
+  <hr class="divider" />
+
+  <!-- Introduction — in the Cartographer's voice -->
+  <section class="section" aria-labelledby="intro-heading">
+    <div class="section-narrow">
+      <h2 id="intro-heading" class="sr-only">Welcome</h2>
+      <p class="opening">
+        WoW has thousands of mounts, pets, transmog sets, and now housing furniture.
+        Most tools hand you a spreadsheet and say good luck.
+        This is the other thing. The cozy thing.
+      </p>
+      <p>
+        Magpie's Atlas is a field journal about the aesthetic side of WoW.
+        Which pieces look good together. How to build a room that actually feels like somewhere
+        you'd want to hang out. Transmog sets organized by vibe instead of item level.
+        Mount collections that tell a story.
+      </p>
+      <p>
+        If you've ever spent an hour browsing housing furniture
+        instead of doing your dailies, you're in the right place.
+      </p>
+      <div class="inline-signup">
+        <p class="signup-context">New entries are on the way. Leave your email and I'll let you know.</p>
+        <form
+          action="https://buttondown.com/api/emails/embed-subscribe/magpiesatlas"
+          method="post"
+          class="signup-form"
+        >
+          <label for="bd-email" class="sr-only">Email address</label>
+          <input
+            type="email"
+            name="email"
+            id="bd-email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="signup-note">No spam. No guilt trips. Unsubscribe whenever.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- What you'll find here -->
+  <section class="section" aria-labelledby="contents-heading">
+    <div class="section-narrow">
+      <h2 id="contents-heading">What you'll find in these pages</h2>
+
+      <div class="field-entry">
+        <h3>Curated Collections</h3>
+        <p>
+          Five to eight pieces that belong together, shown in context — not a database of
+          1,400 housing items sorted alphabetically.
+          I'll tell you <em>why</em> they resonate and leave the rest to you.
+        </p>
+      </div>
+
+      <div class="field-entry">
+        <h3>Housing Field Notes</h3>
+        <p>
+          Observations on room arrangements, lighting, and the particular magic of
+          placing things until a space feels <em>right</em>.
+          Documented with the same care a cartographer gives to coastlines.
+        </p>
+      </div>
+
+      <div class="field-entry">
+        <h3>Aesthetic Guides</h3>
+        <p>
+          Void scholar. Frost sanctuary. Goblin maximalist.
+          Transmog, mounts, pets, and housing that tell a story together —
+          organized by vibe, never by tier list.
+        </p>
+      </div>
+
+      <div class="field-entry">
+        <h3>Gentle Pace, No Pressure</h3>
+        <p>
+          Nothing here expires. Nothing here judges your /played time.
+          Come back in a week or a month; the field notes will be here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Who this is for -->
+  <section class="section" aria-labelledby="for-heading">
+    <div class="section-narrow">
+      <h2 id="for-heading">Who this is for</h2>
+      <p>
+        Raiders who collect transmog between pulls.
+        Loremaster completionists who like beautiful organization.
+        Casual players who find Wowhead overwhelming.
+        Housing designers who just want to browse furniture for an hour.
+        Anyone who thinks "optimal" is boring.
+      </p>
+      <p>
+        Some days you have the energy to farm a full set.
+        Some days you just want to scroll through pretty things and imagine.
+        Both of those days are welcome here.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer section">
+    <div class="section-narrow">
+      <p class="footer-attribution">
+        An <a href="https://elementalsugar.com" rel="noopener noreferrer">Elemental Sugar</a> project.
+      </p>
+    </div>
+  </footer>
+
+</BaseLayout>
+
+<style>
+  /* --- Header --- */
+
+  .site-header {
+    padding-top: clamp(3rem, 12vw, 8rem);
+    padding-bottom: var(--space-xl);
+  }
+
+  .site-header h1 {
+    font-size: var(--text-hero);
+    margin-top: var(--space-sm);
+  }
+
+  /* --- Opening paragraph — slightly larger --- */
+
+  .opening {
+    font-size: var(--text-2xl);
+    line-height: 1.45;
+    color: var(--color-ink);
+    max-width: 52ch;
+  }
+
+  /* --- Content sections --- */
+
+  section p + p {
+    margin-top: var(--space-lg);
+  }
+
+  section h2 {
+    margin-bottom: var(--space-xl);
+  }
+
+  /* --- Field entries --- */
+
+  .field-entry {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .field-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .field-entry h3 {
+    margin-bottom: var(--space-sm);
+    color: var(--color-arcane-teal);
+  }
+
+  .field-entry p {
+    margin-top: 0;
+  }
+
+  /* --- Inline signup --- */
+
+  .inline-signup {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--color-parchment-deep);
+  }
+
+  .signup-context {
+    font-size: var(--text-sm);
+    font-family: var(--font-ui);
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  /* --- Signup form --- */
+
+  .signup-form {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+    max-width: 28rem;
+  }
+
+  .signup-form input {
+    flex: 1;
+    min-height: 48px;
+    padding: 0.75rem 0.85rem;
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    color: var(--color-ink);
+    background: var(--color-parchment);
+    border: 1px solid var(--color-parchment-deep);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-base);
+  }
+
+  .signup-form input::placeholder {
+    color: var(--color-ink-faint);
+  }
+
+  .signup-form input:focus {
+    outline: none;
+    border-color: var(--color-arcane-purple);
+    box-shadow: 0 0 0 2px var(--color-arcane-glow);
+  }
+
+  .signup-form button {
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-parchment);
+    background: var(--color-arcane-teal);
+    border: 1px solid var(--color-arcane-teal);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition-base);
+    white-space: nowrap;
+  }
+
+  .signup-form button:hover {
+    background: var(--color-arcane-purple);
+    border-color: var(--color-arcane-purple);
+  }
+
+  .signup-form button:focus-visible {
+    outline: 2px solid var(--color-arcane-purple);
+    outline-offset: 2px;
+  }
+
+  .signup-note {
+    margin-top: var(--space-md);
+    font-size: var(--text-sm);
+    color: var(--color-ink-faint);
+  }
+
+  .signup-note a {
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 30rem) {
+    .signup-form {
+      flex-direction: column;
+    }
+  }
+
+  /* --- Footer --- */
+
+  .site-footer {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .footer-attribution {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--color-ink-faint);
+  }
+
+  .footer-attribution a {
+    color: var(--color-ink-muted);
+  }
+
+  /* --- Screen reader only --- */
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>
